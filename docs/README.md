@@ -12,3 +12,4 @@
 - [Aula 10 - Protegendo os caminhos da API](aulas/10.md)
 - [Aula 11 - Definindo o JSON de cada operação](aulas/11.md)
 - [Aula 12 - Definindo o alcance de cada perfil](aulas/12.md)
+- [Aula 13 - Cadastrando uma conta com autorização](aulas/13.md)
