@@ -49,4 +49,51 @@ class UsuarioIT {
                 .andExpect(jsonPath("$.perfil").value("ADMIN"))
                 .andExpect(jsonPath("$.senhaHash").doesNotExist());
     }
+
+    // Cada cenário usa e-mails únicos para funcionar em qualquer ordem.
+    private String emailNovo() {
+        return UUID.randomUUID() + "@example.com";
+    }
+
+    // Reproduz a leitura do cookie e o envio do cabeçalho feitos pelo Swagger.
+    private ResultActions enviar(MockHttpServletRequestBuilder pedido, String email) throws Exception {
+        var cookie = api.perform(get("/api/me").header("Authorization", login(email)))
+                .andExpect(status().isOk()).andReturn().getResponse().getCookie("XSRF-TOKEN");
+        return api.perform(pedido.header("Authorization", login(email))
+                .cookie(cookie).header("X-XSRF-TOKEN", cookie.getValue()));
+    }
+
+    // Monta o mesmo JSON do formulário de criação.
+    private ResultActions cadastrar(String autor, String email, String perfil) throws Exception {
+        String corpo = json.writeValueAsString(Map.of("nome", "Ana", "email", email,
+                "senha", SENHA, "perfil", perfil));
+        return enviar(post(ROTA).contentType("application/json").content(corpo), autor);
+    }
+
+    // Extrai o ID que o banco realmente gerou.
+    private long id(ResultActions resposta) throws Exception {
+        String corpo = resposta.andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        return json.readTree(corpo).get("id").asLong();
+    }
+
+    @Test
+    void gerenteRealizaCrudDeUsuario() throws Exception {
+        String gerente = emailNovo();
+        cadastrar(ADMIN, gerente, "GERENTE").andExpect(status().isCreated());
+        String email = emailNovo();
+        long codigo = id(cadastrar(gerente, email, "USUARIO"));
+        String caminho = ROTA + "/" + codigo;
+
+        // A listagem do gerente não deve incluir outros gerentes.
+        enviar(get(ROTA), gerente).andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].email").value(org.hamcrest.Matchers.hasItem(email)))
+                .andExpect(jsonPath("$[?(@.perfil != 'USUARIO')]").isEmpty());
+
+        String dados = json.writeValueAsString(Map.of("nome", "Lia", "email", emailNovo()));
+        enviar(put(caminho).contentType("application/json").content(dados), gerente)
+                .andExpect(status().isOk());
+        enviar(get(caminho), gerente).andExpect(jsonPath("$.nome").value("Lia"));
+        enviar(delete(caminho), gerente).andExpect(status().isNoContent());
+        enviar(get(caminho), gerente).andExpect(status().isNotFound());
+    }
 }
