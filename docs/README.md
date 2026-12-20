@@ -76,3 +76,4 @@
 - [Aula 68 - Persistindo o PostgreSQL no cluster](aulas/68.md)
 - [Aula 69 - Criando o serviço interno do Redis](aulas/69.md)
 - [Aula 70 - Anunciando o Kafka no cluster](aulas/70.md)
+- [Aula 71 - Disponibilizando a API no Kubernetes](aulas/71.md)
