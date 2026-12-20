@@ -11,6 +11,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.support.TransactionTemplate;
 import static org.mockito.Mockito.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 // PostgreSQL real, cache em memória e produtor simulado para rodar sem Redis e Kafka.
 @SpringBootTest(properties = "spring.cache.type=simple")
@@ -43,4 +44,22 @@ class IntegracoesIT {
         });
         verifyNoInteractions(kafka);
     }
+
+
+    @Test
+    void separaPerfisEInvalidaDepoisDeExcluir() {
+        when(kafka.send(anyString(), anyString(), anyString()))
+                .thenReturn(CompletableFuture.completedFuture(null));
+
+        // Preenche o cache antes da escrita. O cadastro deve remover a cópia antiga.
+        servico.listar(Perfil.ADMIN);
+        var gerente = servico.criar(Perfil.ADMIN, dados());
+        assertThat(servico.listar(Perfil.ADMIN)).contains(gerente);
+        assertThat(servico.listar(Perfil.GERENTE)).doesNotContain(gerente);
+
+        // A listagem do administrador também precisa refletir a exclusão.
+        servico.excluir(Perfil.ADMIN, gerente.id());
+        assertThat(servico.listar(Perfil.ADMIN)).doesNotContain(gerente);
+    }
+
 }
