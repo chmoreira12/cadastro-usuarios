@@ -1,0 +1,8 @@
+# Configuração privada de cada aluno
+.env
+# Arquivos gerados localmente
+target/
+.idea/
+*.iml
+.vscode/
+*.log
