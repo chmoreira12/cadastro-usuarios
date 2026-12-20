@@ -45,3 +45,4 @@
 - [Aula 41 - Subindo o Redis no Compose](aulas/41.md)
 - [Aula 42 - Configurando o cache de listas em JSON](aulas/42.md)
 - [Aula 43 - Separando as listas por perfil e invalidando o cache](aulas/43.md)
+- [Aula 44 - Subindo um broker Kafka local](aulas/44.md)
