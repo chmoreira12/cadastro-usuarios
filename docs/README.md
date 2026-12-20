@@ -78,3 +78,4 @@
 - [Aula 70 - Anunciando o Kafka no cluster](aulas/70.md)
 - [Aula 71 - Disponibilizando a API no Kubernetes](aulas/71.md)
 - [Aula 72 - Implantando o consumidor sem expor portas](aulas/72.md)
+- [Aula 73 - Conectando o frontend ao Service da API](aulas/73.md)

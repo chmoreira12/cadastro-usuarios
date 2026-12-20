@@ -1,0 +1,40 @@
+# O mesmo Nginx do Compose encontra a API pelo nome do Service api.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      # Os serviços são encontrados por DNS.
+      enableServiceLinks: false
+      containers:
+        - name: web
+          image: cadastro-web:local
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /index.html
+              port: 8080
+            periodSeconds: 5
+---
+# O nome estável aponta para os Pods selecionados pelo rótulo app.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 8080
+      targetPort: 8080
