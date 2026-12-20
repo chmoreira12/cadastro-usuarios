@@ -1,0 +1,71 @@
+# A solicitação de armazenamento usa a classe padrão do kind.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dados
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+# O PostgreSQL monta o volume reservado para o laboratório.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: banco
+spec:
+  # Antes de trocar a versão, encerre o processo que usa o diretório do banco.
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app: banco
+  template:
+    metadata:
+      labels:
+        app: banco
+    spec:
+      # Os serviços são encontrados por DNS.
+      enableServiceLinks: false
+      containers:
+        - name: banco
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: cadastro
+            - name: POSTGRES_USER
+              value: cadastro
+            # O banco recebe apenas a própria senha.
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: credenciais
+                  key: DB_PASSWORD
+          volumeMounts:
+            - name: dados
+              mountPath: /var/lib/postgresql/data
+              subPath: pgdata
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "cadastro", "-d", "cadastro"]
+            periodSeconds: 5
+      volumes:
+        - name: dados
+          persistentVolumeClaim:
+            claimName: dados
+---
+# O nome estável aponta para os Pods selecionados pelo rótulo app.
+apiVersion: v1
+kind: Service
+metadata:
+  name: banco
+spec:
+  selector:
+    app: banco
+  ports:
+    - port: 5432
+      targetPort: 5432
