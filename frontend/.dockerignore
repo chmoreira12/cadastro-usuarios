@@ -1,0 +1,4 @@
+# Evita copiar dependências da máquina do aluno.
+node_modules
+dist
+.env*

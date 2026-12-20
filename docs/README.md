@@ -63,3 +63,4 @@
 - [Aula 55 - Empacotando a API em duas etapas](aulas/55.md)
 - [Aula 56 - Construindo o consumidor de forma independente](aulas/56.md)
 - [Aula 57 - Encaminhando as chamadas pelo Nginx](aulas/57.md)
+- [Aula 58 - Empacotando o frontend React](aulas/58.md)
