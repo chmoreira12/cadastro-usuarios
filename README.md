@@ -4,6 +4,29 @@ Projeto de cadastro de usuários para instrução dos novos estagiários. Cada c
 
 [Índice das aulas](docs/README.md) · [Plano do curso](docs/plano.md)
 
+## Comece aqui · sistema completo no Ubuntu
+
+Instale Git, Bash, OpenSSL e Docker com Compose v2 e BuildKit. Verifique `docker info` e `docker compose version`. A primeira execução baixa as imagens e dependências.
+
+```bash
+git clone https://github.com/chmoreira12/cadastro-usuarios.git
+cd cadastro-usuarios
+bash iniciar.sh docker
+```
+
+Se você já clonou o projeto, entre na pasta, encerre os processos anteriores, execute `git pull --ff-only` e depois `bash iniciar.sh docker`.
+
+Abra [o painel](http://127.0.0.1:5173). Entre com **admin@cadastro.local**. Para encontrar a senha, rode `grep '^ADMIN_PASSWORD=' .env` em um terminal privado e copie apenas o valor depois de `=`. O administrador já existe no primeiro acesso. O modo Docker preserva o volume do banco usado no desenvolvimento.
+
+| Objetivo | Como iniciar | Material |
+| --- | --- | --- |
+| Usar o sistema completo em contêineres | `bash iniciar.sh docker` | [Compose e diagnóstico](docs/parte-3.md) |
+| Modificar o código e acompanhar os logs | `bash iniciar.sh completo` e mais dois terminais conforme abaixo | [Experimentos com React, Redis e Kafka](docs/parte-2.md) |
+| Estudar Kubernetes localmente | `bash cluster.sh` com kind e kubectl | [Guia do cluster](docs/parte-3.md#kubernetes-com-kind) |
+| Estudar integração contínua | Configurar o job do repositório | [Jenkins](docs/jenkins.md) |
+
+Execute um modo por vez. Teste o painel com `bash verificar.sh` quando ele estiver no ar. Para encerrar o Compose, use `docker compose down`. O laboratório usa HTTP Basic em ambiente local e dados fictícios.
+
 ## Rodar a Parte 2 com a interface React
 
 Com o repositório clonado, use os pré-requisitos da Parte 1 e Node.js 24 com npm. Abra três terminais na raiz do projeto. Se a API da Parte 1 estiver rodando, encerre-a com Ctrl+C antes de iniciar o modo completo.
