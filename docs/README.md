@@ -22,3 +22,4 @@
 - [Aula 20 - Atualizando os dados por PUT](aulas/20.md)
 - [Aula 21 - Removendo uma conta por DELETE](aulas/21.md)
 - [Aula 22 - Explicando erros da API com ProblemDetail](aulas/22.md)
+- [Aula 23 - Testando pelo Swagger UI](aulas/23.md)

@@ -1,6 +1,7 @@
 package br.com.cadastro;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
 import java.security.Principal;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -23,12 +24,14 @@ public class UsuarioController {
     }
 
     // Qualquer pessoa autenticada pode conferir sua própria conta.
+    @Operation(summary = "Consultar meu perfil")
     @GetMapping("/me")
     public UsuarioResposta meuPerfil(Principal login) {
         return UsuarioResposta.de(servico.atual(login.getName()));
     }
 
     // @RequestBody lê o JSON e @Valid aplica as regras do record.
+    @Operation(summary = "Criar usuário ou gerente")
     @PostMapping("/usuarios")
     @ResponseStatus(HttpStatus.CREATED)
     public UsuarioResposta criar(Principal login, @Valid @RequestBody NovoUsuario dados) {
@@ -36,18 +39,21 @@ public class UsuarioController {
     }
 
     // GET sem ID retorna a lista permitida, inclusive uma lista vazia.
+    @Operation(summary = "Listar contas que posso gerenciar")
     @GetMapping("/usuarios")
     public List<UsuarioResposta> listar(Principal login) {
         return servico.listar(perfil(login));
     }
 
     // @PathVariable converte o trecho da URL em Long.
+    @Operation(summary = "Consultar uma conta")
     @GetMapping("/usuarios/{id}")
     public UsuarioResposta consultar(Principal login, @PathVariable Long id) {
         return servico.consultar(perfil(login), id);
     }
 
     // PUT substitui os dois campos editáveis da conta indicada.
+    @Operation(summary = "Editar nome e e-mail")
     @PutMapping("/usuarios/{id}")
     public UsuarioResposta editar(Principal login, @PathVariable Long id,
                                   @Valid @RequestBody EdicaoUsuario dados) {
@@ -55,6 +61,7 @@ public class UsuarioController {
     }
 
     // Uma exclusão bem-sucedida retorna 204, sem corpo na resposta.
+    @Operation(summary = "Excluir uma conta")
     @DeleteMapping("/usuarios/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void excluir(Principal login, @PathVariable Long id) {
