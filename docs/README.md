@@ -44,3 +44,4 @@
 - [Aula 40 - Testando permissões e autenticação no JavaScript](aulas/40.md)
 - [Aula 41 - Subindo o Redis no Compose](aulas/41.md)
 - [Aula 42 - Configurando o cache de listas em JSON](aulas/42.md)
+- [Aula 43 - Separando as listas por perfil e invalidando o cache](aulas/43.md)

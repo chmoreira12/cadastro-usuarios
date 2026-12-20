@@ -1,6 +1,8 @@
 package br.com.cadastro;
 
 import java.util.List;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.CacheEvict;
 import java.nio.charset.StandardCharsets;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -34,6 +36,8 @@ public class UsuarioService {
     }
 
     // A transação confirma a criação ou desfaz a operação se houver erro.
+    // Após a escrita descartamos as duas listas, pois ambas podem ter mudado.
+    @CacheEvict(cacheNames = "contas", allEntries = true)
     @Transactional
     public UsuarioResposta criar(Perfil solicitante, NovoUsuario dados) {
         autorizar(solicitante, dados.perfil());
@@ -49,6 +53,8 @@ public class UsuarioService {
 
     // A consulta já restringe as linhas aos perfis permitidos.
     @Transactional(readOnly = true)
+    // O perfil faz parte da chave. Um gerente jamais reutiliza a lista do administrador.
+    @Cacheable(cacheNames = "contas", key = "#solicitante.name()")
     public List<UsuarioResposta> listar(Perfil solicitante) {
         return usuarios.findByPerfilInOrderById(solicitante.gerenciaveis())
                 .stream().map(UsuarioResposta::de).toList();
@@ -68,6 +74,8 @@ public class UsuarioService {
     }
 
     // A entidade está gerenciada. No commit o Hibernate grava as alterações.
+    // Após a escrita descartamos as duas listas, pois ambas podem ter mudado.
+    @CacheEvict(cacheNames = "contas", allEntries = true)
     @Transactional
     public UsuarioResposta editar(Perfil solicitante, Long id, EdicaoUsuario dados) {
         Usuario alvo = buscarPermitido(solicitante, id);
@@ -76,6 +84,8 @@ public class UsuarioService {
     }
 
     // A exclusão é definitiva e usa a mesma proteção da consulta individual.
+    // Após a escrita descartamos as duas listas, pois ambas podem ter mudado.
+    @CacheEvict(cacheNames = "contas", allEntries = true)
     @Transactional
     public void excluir(Perfil solicitante, Long id) {
         Usuario alvo = buscarPermitido(solicitante, id);
