@@ -66,4 +66,12 @@ public class UsuarioService {
     public UsuarioResposta consultar(Perfil solicitante, Long id) {
         return UsuarioResposta.de(buscarPermitido(solicitante, id));
     }
+
+    // A entidade está gerenciada. No commit o Hibernate grava as alterações.
+    @Transactional
+    public UsuarioResposta editar(Perfil solicitante, Long id, EdicaoUsuario dados) {
+        Usuario alvo = buscarPermitido(solicitante, id);
+        alvo.editar(dados.nome(), dados.email());
+        return UsuarioResposta.de(alvo);
+    }
 }
