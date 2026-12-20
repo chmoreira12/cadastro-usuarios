@@ -136,4 +136,32 @@ class UsuarioIT {
         cadastrar(ADMIN, email, "USUARIO").andExpect(status().isCreated());
         cadastrar(ADMIN, email, "USUARIO").andExpect(status().isConflict());
     }
+
+    @Test
+    void adminPodeEditarGerenteMasGerenteNaoPodeEditarOutro() throws Exception {
+        String gerente = emailNovo();
+        cadastrar(ADMIN, gerente, "GERENTE").andExpect(status().isCreated());
+        String caminho = ROTA + "/" + id(cadastrar(ADMIN, emailNovo(), "GERENTE"));
+        String corpo = json.writeValueAsString(Map.of("nome", "Bia", "email", emailNovo()));
+
+        // O alvo e o JSON são os mesmos. Só as credenciais mudam.
+        enviar(put(caminho).contentType("application/json").content(corpo), gerente)
+                .andExpect(status().isForbidden());
+        enviar(put(caminho).contentType("application/json").content(corpo), ADMIN)
+                .andExpect(status().isOk()).andExpect(jsonPath("$.nome").value("Bia"))
+                .andExpect(jsonPath("$.perfil").value("GERENTE"));
+    }
+
+    @Test
+    void rejeitaTentativaDePromocaoNoPut() throws Exception {
+        String gerente = emailNovo();
+        cadastrar(ADMIN, gerente, "GERENTE").andExpect(status().isCreated());
+        String caminho = ROTA + "/" + id(cadastrar(gerente, emailNovo(), "USUARIO"));
+
+        // O contrato de edição não permite incluir o campo perfil.
+        String corpo = json.writeValueAsString(Map.of("nome", "Bia", "email", emailNovo(), "perfil", "ADMIN"));
+        enviar(put(caminho).contentType("application/json").content(corpo), gerente)
+                .andExpect(status().isBadRequest());
+        enviar(get(caminho), ADMIN).andExpect(jsonPath("$.perfil").value("USUARIO"));
+    }
 }
