@@ -29,7 +29,7 @@ export default function Equipe({ login, perfis }) {
     </div>
     {erro && <p role="alert">{erro}</p>}
     {alvo
-      ? <Formulario login={login} perfis={perfis}
+      ? <Formulario alvo={alvo} login={login} perfis={perfis}
           fechar={() => setAlvo(null)} recarregar={carregar} />
       : <button onClick={() => setAlvo({})}>Nova conta</button>}
     {!lista && !erro && <p>Carregando…</p>}
@@ -41,6 +41,9 @@ export default function Equipe({ login, perfis }) {
         <span>{pessoa.email}</span>
       </div>
       <small>{pessoa.perfil}</small>
+      <div className="acoes">
+        <button className="secundario" disabled={!!alvo} onClick={() => setAlvo(pessoa)}>Editar</button>
+      </div>
     </article>)}
   </section>
 }
