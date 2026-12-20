@@ -1,6 +1,7 @@
 package br.com.cadastro;
 
 import java.util.List;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.CacheEvict;
 import java.nio.charset.StandardCharsets;
@@ -16,8 +17,12 @@ public class UsuarioService {
     private final UsuarioRepository usuarios;
     private final PasswordEncoder codificador;
 
-    // O Spring injeta os dois objetos necessários pelo construtor.
-    public UsuarioService(UsuarioRepository usuarios, PasswordEncoder codificador) {
+    private final ApplicationEventPublisher eventos;
+
+    // O Spring injeta o publicador de eventos junto com as dependências da Parte 1.
+    public UsuarioService(UsuarioRepository usuarios, PasswordEncoder codificador,
+                          ApplicationEventPublisher eventos) {
+        this.eventos = eventos;
         this.usuarios = usuarios;
         this.codificador = codificador;
     }
@@ -48,7 +53,10 @@ public class UsuarioService {
 
         String hash = codificador.encode(dados.senha());
         Usuario novo = new Usuario(dados.nome(), dados.email(), hash, dados.perfil());
-        return UsuarioResposta.de(usuarios.save(novo));
+        Usuario salvo = usuarios.save(novo);
+        // Registramos um evento interno. O envio ao Kafka aguardará o commit da transação.
+        eventos.publishEvent(new ContaCriada(salvo.getId()));
+        return UsuarioResposta.de(salvo);
     }
 
     // A consulta já restringe as linhas aos perfis permitidos.
