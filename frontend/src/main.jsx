@@ -1,6 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 
+import { perfisPermitidos } from './permissoes'
 import Login from './Login'
 
 // Atualizar a página ou sair descarta a credencial da memória.
@@ -9,6 +10,7 @@ function App() {
   if (!sessao) return <Login aoEntrar={setSessao} />
 
   const { conta, login } = sessao
+  const perfis = perfisPermitidos(conta.perfil)
   return <main>
     <header>
       <div>
@@ -18,6 +20,8 @@ function App() {
       </div>
       <button className="secundario" onClick={() => setSessao(null)}>Sair</button>
     </header>
+    {/* Usuários comuns veem somente os próprios dados. */}
+    {perfis.length > 0 && <h2>Contas da equipe</h2>}
   </main>
 }
 
