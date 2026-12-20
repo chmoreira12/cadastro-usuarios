@@ -50,6 +50,8 @@ public class Seguranca {
                 .authorizeHttpRequests(rotas -> rotas
                         // A documentação é pública. Cada conta pode consultar a si mesma.
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                        // As sondas consultam apenas o estado, sem credenciais ou detalhes internos.
+                        .requestMatchers("/actuator/health/liveness", "/actuator/health/readiness").permitAll()
                         .requestMatchers("/api/me").authenticated()
                         // A segunda verificação, sobre a conta alvo, ficará no serviço.
                         .requestMatchers("/api/usuarios", "/api/usuarios/**").hasAnyRole("ADMIN", "GERENTE")

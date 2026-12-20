@@ -56,3 +56,6 @@
 - [Aula 50 - Testando commit e rollback antes do Kafka](aulas/50.md)
 - [Aula 51 - Testando as chaves do cache](aulas/51.md)
 - [Aula 52 - Demonstrando a integração de ponta a ponta](aulas/52.md)
+
+## Parte 3 · Docker, Jenkins e Kubernetes
+- [Aula 53 - Verificando se a API está pronta](aulas/53.md)

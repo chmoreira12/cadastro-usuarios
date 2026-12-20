@@ -164,4 +164,17 @@ class UsuarioIT {
                 .andExpect(status().isBadRequest());
         enviar(get(caminho), ADMIN).andExpect(jsonPath("$.perfil").value("USUARIO"));
     }
+
+
+    @Test
+    void sondasPublicasNaoExigemLogin() throws Exception {
+        // As duas URLs precisam funcionar antes de qualquer login.
+        for (String sonda : java.util.List.of("liveness", "readiness")) {
+            api.perform(get("/actuator/health/" + sonda))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.status").value("UP"))
+                    .andExpect(jsonPath("$.components").doesNotExist());
+        }
+    }
+
 }
