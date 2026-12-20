@@ -5,3 +5,4 @@
 - [Aula 03 - Executando com o Maven Wrapper](aulas/03.md)
 - [Aula 04 - Subindo o PostgreSQL com Docker Compose](aulas/04.md)
 - [Aula 05 - Criando a tabela com Flyway](aulas/05.md)
+- [Aula 06 - Mapeando a entidade Usuario](aulas/06.md)
