@@ -14,3 +14,49 @@ Projeto de cadastro de usuários para instrução dos novos estagiários. Cada c
 | Criar outro ADMIN, alterar ou excluir o ADMIN inicial | Não | Não | Não |
 
 O cadastro exige autenticação. Cada conta recebe uma senha na criação. A edição altera nome e e-mail e preserva senha e perfil. A listagem mostra somente as contas que o solicitante pode gerenciar.
+
+## Rodar a Parte 1 no Ubuntu
+
+Use Git, JDK 21, Bash, OpenSSL, curl, unzip e Docker com Compose v2 que aceite `--wait`. Reserve as portas 5434 e 8080. O primeiro uso baixa o Maven pelo Wrapper, as dependências e a imagem do PostgreSQL.
+
+```bash
+git clone https://github.com/chmoreira12/cadastro-usuarios.git
+cd cadastro-usuarios
+bash iniciar.sh
+```
+
+O script gera senhas locais no primeiro uso, sobe o PostgreSQL e inicia a API. O Flyway prepara as tabelas. A aplicação cria o administrador automaticamente no banco novo e guarda o hash da senha com BCrypt.
+
+### Entrar como administrador
+
+1. Em outro terminal, na pasta do projeto, execute `grep '^ADMIN_PASSWORD=' .env`. Copie somente o valor depois do sinal de igual.
+2. Abra o [Swagger](http://127.0.0.1:8080/swagger-ui/index.html). Clique em **Authorize**, informe `admin@cadastro.local` e a senha copiada. Clique em **Authorize** e **Close**.
+3. Abra `GET /api/me`, clique em **Try it out** e **Execute**. Confira o perfil `ADMIN`. O Swagger envia as credenciais por HTTP Basic a cada requisição. Use apenas no ambiente local.
+4. Experimente `GET /api/usuarios`. A lista começa vazia porque o administrador fica fora do CRUD.
+
+Mantenha o arquivo `.env` privado e junto do banco original. Alterar o arquivo não redefine a senha de uma conta existente.
+
+### Demonstração em sala
+
+Como administrador, execute `POST /api/usuarios` com dados fictícios. Troque a senha de exemplo por uma senha de teste sua.
+
+```json
+{
+  "nome": "Ana Lima",
+  "email": "ana@example.com",
+  "senha": "Exemplo123",
+  "perfil": "GERENTE"
+}
+```
+
+1. Confira o status 201. Em **Authorize**, use **Logout** e entre com a conta de Ana. Confirme a troca em `GET /api/me`.
+2. Repita o POST com outro nome e outro e-mail, mantendo `GERENTE`. O resultado esperado é 403. Troque o perfil para `USUARIO` e repita. Anote o ID retornado.
+3. Liste as contas em `GET /api/usuarios`. Use o ID em `GET /api/usuarios/{id}` para consultar o usuário criado.
+4. Execute `PUT /api/usuarios/{id}` com `{"nome":"Rui Lima","email":"rui@example.com"}`. Confira os dois campos na resposta.
+5. Execute `DELETE /api/usuarios/{id}` apenas com a conta de teste. A exclusão é definitiva. Confira o status 204 e repita a consulta por ID para observar o 404.
+
+### Testar e encerrar
+
+- `./mvnw test` roda os testes unitários sem banco.
+- `./mvnw clean verify` inclui os testes de integração com PostgreSQL descartável via Testcontainers. Deixe o Docker ativo.
+- Para encerrar, pressione Ctrl+C no terminal da API e execute `docker compose down`. O volume preserva os dados. Para voltar, execute `bash iniciar.sh`.
