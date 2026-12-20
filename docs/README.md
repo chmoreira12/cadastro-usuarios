@@ -72,3 +72,4 @@
 - [Aula 64 - Verificando a interface no pipeline](aulas/64.md)
 - [Aula 65 - Construindo as imagens após os testes](aulas/65.md)
 - [Aula 66 - Separando configurações com ConfigMaps](aulas/66.md)
+- [Aula 67 - Criando o Secret sem publicar senhas](aulas/67.md)
