@@ -32,3 +32,4 @@
 
 ## Parte 2 · React, Redis e Kafka
 - [Aula 30 - Iniciando o React com Vite](aulas/30.md)
+- [Aula 31 - Encaminhando chamadas para o Spring](aulas/31.md)
