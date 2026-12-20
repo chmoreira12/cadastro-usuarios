@@ -60,3 +60,4 @@
 ## Parte 3 · Docker, Jenkins e Kubernetes
 - [Aula 53 - Verificando se a API está pronta](aulas/53.md)
 - [Aula 54 - Limitando o contexto da imagem Java](aulas/54.md)
+- [Aula 55 - Empacotando a API em duas etapas](aulas/55.md)
