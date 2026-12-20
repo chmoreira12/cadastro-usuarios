@@ -19,6 +19,17 @@ export default function Equipe({ login, perfis }) {
     }
   }
 
+  async function excluir(pessoa) {
+    // A operação é definitiva. O e-mail ajuda a conferir qual conta será removida.
+    if (!window.confirm('Excluir a conta de ' + pessoa.email + '?')) return
+    try {
+      await api(login, '/usuarios/' + pessoa.id, 'DELETE')
+      carregar()
+    } catch (e) {
+      setErro(e.message)
+    }
+  }
+
   // Cada novo login monta este componente de novo.
   useEffect(() => { carregar() }, [login])
 
@@ -43,6 +54,7 @@ export default function Equipe({ login, perfis }) {
       <small>{pessoa.perfil}</small>
       <div className="acoes">
         <button className="secundario" disabled={!!alvo} onClick={() => setAlvo(pessoa)}>Editar</button>
+        <button className="perigo" disabled={!!alvo} onClick={() => excluir(pessoa)}>Excluir</button>
       </div>
     </article>)}
   </section>

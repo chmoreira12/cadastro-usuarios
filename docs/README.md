@@ -39,3 +39,4 @@
 - [Aula 35 - Listando as contas da equipe](aulas/35.md)
 - [Aula 36 - Cadastrando uma conta](aulas/36.md)
 - [Aula 37 - Editando nome e e-mail](aulas/37.md)
+- [Aula 38 - Confirmando a exclusão](aulas/38.md)
