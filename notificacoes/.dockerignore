@@ -1,0 +1,5 @@
+# Só o código necessário entra no contexto. O .env fica na máquina do aluno.
+**
+!pom.xml
+!src/
+!src/**

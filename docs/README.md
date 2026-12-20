@@ -61,3 +61,4 @@
 - [Aula 53 - Verificando se a API está pronta](aulas/53.md)
 - [Aula 54 - Limitando o contexto da imagem Java](aulas/54.md)
 - [Aula 55 - Empacotando a API em duas etapas](aulas/55.md)
+- [Aula 56 - Construindo o consumidor de forma independente](aulas/56.md)
