@@ -1,0 +1,21 @@
+# Na Parte 1 o Docker executa apenas o banco de dados.
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cadastro
+      POSTGRES_USER: cadastro
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Execute bash iniciar.sh}
+    ports:
+      # A porta 5434 evita conflito com o laboratório anterior.
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      # O script espera o PostgreSQL aceitar conexões.
+      test: ["CMD-SHELL", "pg_isready -U cadastro -d cadastro"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  dados:
