@@ -80,3 +80,4 @@
 - [Aula 72 - Implantando o consumidor sem expor portas](aulas/72.md)
 - [Aula 73 - Conectando o frontend ao Service da API](aulas/73.md)
 - [Aula 74 - Executando o sistema com kind](aulas/74.md)
+- [Aula 75 - Conferindo o acesso nos três ambientes](aulas/75.md)
