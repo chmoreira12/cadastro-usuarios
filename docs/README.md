@@ -47,3 +47,4 @@
 - [Aula 43 - Separando as listas por perfil e invalidando o cache](aulas/43.md)
 - [Aula 44 - Subindo um broker Kafka local](aulas/44.md)
 - [Aula 45 - Registrando o evento ContaCriada](aulas/45.md)
+- [Aula 46 - Publicando no Kafka após o commit](aulas/46.md)
