@@ -37,3 +37,4 @@
 - [Aula 33 - Entrando e saindo pelo React](aulas/33.md)
 - [Aula 34 - Adaptando a tela a cada perfil](aulas/34.md)
 - [Aula 35 - Listando as contas da equipe](aulas/35.md)
+- [Aula 36 - Cadastrando uma conta](aulas/36.md)

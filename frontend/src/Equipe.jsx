@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { api } from './api'
 
+import Formulario from './Formulario'
+
 // A lista vem filtrada pelo servidor de acordo com quem está autenticado.
 export default function Equipe({ login, perfis }) {
+  // null fecha o formulário. Um objeto vazio inicia um cadastro.
+  const [alvo, setAlvo] = useState(null)
   const [lista, setLista] = useState(null)
   const [erro, setErro] = useState('')
 
@@ -24,6 +28,10 @@ export default function Equipe({ login, perfis }) {
       <button className="secundario" onClick={carregar}>Atualizar</button>
     </div>
     {erro && <p role="alert">{erro}</p>}
+    {alvo
+      ? <Formulario login={login} perfis={perfis}
+          fechar={() => setAlvo(null)} recarregar={carregar} />
+      : <button onClick={() => setAlvo({})}>Nova conta</button>}
     {!lista && !erro && <p>Carregando…</p>}
     {lista?.length === 0 && <p>Nenhuma conta para gerenciar.</p>}
     {/* O ID permanece estável mesmo quando o nome muda. */}
