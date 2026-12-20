@@ -48,3 +48,4 @@
 - [Aula 44 - Subindo um broker Kafka local](aulas/44.md)
 - [Aula 45 - Registrando o evento ContaCriada](aulas/45.md)
 - [Aula 46 - Publicando no Kafka após o commit](aulas/46.md)
+- [Aula 47 - Criando o microsserviço de notificações](aulas/47.md)
