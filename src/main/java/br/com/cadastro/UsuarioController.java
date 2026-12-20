@@ -27,4 +27,11 @@ public class UsuarioController {
     public UsuarioResposta meuPerfil(Principal login) {
         return UsuarioResposta.de(servico.atual(login.getName()));
     }
+
+    // @RequestBody lê o JSON e @Valid aplica as regras do record.
+    @PostMapping("/usuarios")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UsuarioResposta criar(Principal login, @Valid @RequestBody NovoUsuario dados) {
+        return servico.criar(perfil(login), dados);
+    }
 }
