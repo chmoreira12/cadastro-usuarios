@@ -34,3 +34,4 @@
 - [Aula 30 - Iniciando o React com Vite](aulas/30.md)
 - [Aula 31 - Encaminhando chamadas para o Spring](aulas/31.md)
 - [Aula 32 - Chamando a API com fetch](aulas/32.md)
+- [Aula 33 - Entrando e saindo pelo React](aulas/33.md)
