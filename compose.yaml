@@ -49,5 +49,41 @@ services:
       interval: 10s
       timeout: 10s
       retries: 12
+  api:
+    build: .
+    image: cadastro-api:local
+    environment:
+      # Em um contêiner, a API escuta na interface da rede Docker.
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_PROFILES_ACTIVE: integracoes
+      SPRING_DATASOURCE_URL: jdbc:postgresql://banco:5432/cadastro
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      DB_PASSWORD: ${DB_PASSWORD:?Execute bash iniciar.sh docker}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Execute bash iniciar.sh docker}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      banco:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      # A imagem Alpine já inclui wget.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/actuator/health/readiness"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+  notificacoes:
+    build: ./notificacoes
+    image: cadastro-notificacoes:local
+    environment:
+      # O consumidor precisa somente do broker.
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      kafka:
+        condition: service_healthy
 volumes:
   dados:
