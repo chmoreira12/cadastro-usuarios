@@ -9,3 +9,4 @@
 - [Aula 07 - Consultando usuários com Spring Data](aulas/07.md)
 - [Aula 08 - Autenticando pelo e-mail e pelo hash BCrypt](aulas/08.md)
 - [Aula 09 - Criando o administrador automaticamente](aulas/09.md)
+- [Aula 10 - Protegendo os caminhos da API](aulas/10.md)

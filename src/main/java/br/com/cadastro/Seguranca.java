@@ -1,6 +1,12 @@
 package br.com.cadastro;
 
 import java.util.Locale;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.core.userdetails.*;
@@ -28,5 +34,27 @@ public class Seguranca {
                     .roles(conta.getPerfil().name())
                     .build();
         };
+    }
+
+    // As credenciais HTTP Basic são verificadas em cada requisição.
+    @Bean
+    SecurityFilterChain rotas(HttpSecurity http) throws Exception {
+        // O Swagger lê o cookie e envia o token CSRF nas operações de escrita.
+        var csrf = new CsrfTokenRequestAttributeHandler();
+        csrf.setCsrfRequestAttributeName(null);
+
+        return http
+                .csrf(config -> config.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .csrfTokenRequestHandler(csrf))
+                .sessionManagement(config -> config.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(rotas -> rotas
+                        // A documentação é pública. Cada conta pode consultar a si mesma.
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/api/me").authenticated()
+                        // A segunda verificação, sobre a conta alvo, ficará no serviço.
+                        .requestMatchers("/api/usuarios", "/api/usuarios/**").hasAnyRole("ADMIN", "GERENTE")
+                        .anyRequest().denyAll())
+                .httpBasic(Customizer.withDefaults())
+                .build();
     }
 }
