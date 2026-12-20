@@ -70,3 +70,4 @@
 - [Aula 62 - Iniciando o laboratório com um comando](aulas/62.md)
 - [Aula 63 - Executando os testes Java no Jenkins](aulas/63.md)
 - [Aula 64 - Verificando a interface no pipeline](aulas/64.md)
+- [Aula 65 - Construindo as imagens após os testes](aulas/65.md)

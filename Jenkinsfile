@@ -30,5 +30,17 @@ pipeline {
                 }
             }
         }
+        stage('Imagens locais') {
+            environment {
+                // Valores de preenchimento para validar o Compose. O build não sobe o banco.
+                DB_PASSWORD = 'apenas-build'
+                ADMIN_PASSWORD = 'apenas-build'
+            }
+            steps {
+                sh 'docker compose config --quiet'
+                // As imagens ficam no Docker do agente. Nenhum segredo é um argumento de build.
+                sh 'docker compose build api notificacoes web'
+            }
+        }
     }
 }
