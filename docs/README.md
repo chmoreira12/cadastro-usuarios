@@ -15,3 +15,4 @@
 - [Aula 13 - Cadastrando uma conta com autorização](aulas/13.md)
 - [Aula 14 - Listando e consultando por ID](aulas/14.md)
 - [Aula 15 - Editando com dirty checking](aulas/15.md)
+- [Aula 16 - Excluindo uma conta autorizada](aulas/16.md)

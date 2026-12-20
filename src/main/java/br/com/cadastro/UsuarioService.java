@@ -74,4 +74,11 @@ public class UsuarioService {
         alvo.editar(dados.nome(), dados.email());
         return UsuarioResposta.de(alvo);
     }
+
+    // A exclusão é definitiva e usa a mesma proteção da consulta individual.
+    @Transactional
+    public void excluir(Perfil solicitante, Long id) {
+        Usuario alvo = buscarPermitido(solicitante, id);
+        usuarios.delete(alvo);
+    }
 }
