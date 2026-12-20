@@ -7,3 +7,4 @@
 - [Aula 05 - Criando a tabela com Flyway](aulas/05.md)
 - [Aula 06 - Mapeando a entidade Usuario](aulas/06.md)
 - [Aula 07 - Consultando usuários com Spring Data](aulas/07.md)
+- [Aula 08 - Autenticando pelo e-mail e pelo hash BCrypt](aulas/08.md)
