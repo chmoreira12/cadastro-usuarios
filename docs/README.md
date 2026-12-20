@@ -20,3 +20,4 @@
 - [Aula 18 - Recebendo um cadastro por POST](aulas/18.md)
 - [Aula 19 - Expondo a listagem e a consulta individual](aulas/19.md)
 - [Aula 20 - Atualizando os dados por PUT](aulas/20.md)
+- [Aula 21 - Removendo uma conta por DELETE](aulas/21.md)

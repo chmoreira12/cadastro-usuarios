@@ -53,4 +53,11 @@ public class UsuarioController {
                                   @Valid @RequestBody EdicaoUsuario dados) {
         return servico.editar(perfil(login), id, dados);
     }
+
+    // Uma exclusão bem-sucedida retorna 204, sem corpo na resposta.
+    @DeleteMapping("/usuarios/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluir(Principal login, @PathVariable Long id) {
+        servico.excluir(perfil(login), id);
+    }
 }
