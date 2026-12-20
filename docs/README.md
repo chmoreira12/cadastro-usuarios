@@ -21,3 +21,4 @@
 - [Aula 19 - Expondo a listagem e a consulta individual](aulas/19.md)
 - [Aula 20 - Atualizando os dados por PUT](aulas/20.md)
 - [Aula 21 - Removendo uma conta por DELETE](aulas/21.md)
+- [Aula 22 - Explicando erros da API com ProblemDetail](aulas/22.md)
