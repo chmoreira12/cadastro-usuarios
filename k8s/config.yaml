@@ -1,0 +1,18 @@
+# Os dois processos Java compartilham o endereço interno do Kafka.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mensageria
+data:
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+---
+# Somente a API precisa localizar o banco e o Redis.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-api
+data:
+  SERVER_ADDRESS: "0.0.0.0"
+  SPRING_PROFILES_ACTIVE: integracoes
+  SPRING_DATASOURCE_URL: jdbc:postgresql://banco:5432/cadastro
+  SPRING_DATA_REDIS_HOST: redis

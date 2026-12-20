@@ -71,3 +71,4 @@
 - [Aula 63 - Executando os testes Java no Jenkins](aulas/63.md)
 - [Aula 64 - Verificando a interface no pipeline](aulas/64.md)
 - [Aula 65 - Construindo as imagens após os testes](aulas/65.md)
+- [Aula 66 - Separando configurações com ConfigMaps](aulas/66.md)
