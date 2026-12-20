@@ -26,3 +26,4 @@
 - [Aula 24 - Verificando permissões com JUnit](aulas/24.md)
 - [Aula 25 - Integrando a API com PostgreSQL nos testes](aulas/25.md)
 - [Aula 26 - Testando o CRUD do gerente](aulas/26.md)
+- [Aula 27 - Testando acessos negados e e-mails repetidos](aulas/27.md)

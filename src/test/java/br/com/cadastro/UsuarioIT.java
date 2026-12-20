@@ -96,4 +96,44 @@ class UsuarioIT {
         enviar(delete(caminho), gerente).andExpect(status().isNoContent());
         enviar(get(caminho), gerente).andExpect(status().isNotFound());
     }
+
+    @Test
+    void bloqueiaAcessoEntreGerentes() throws Exception {
+        String gerente = emailNovo();
+        cadastrar(ADMIN, gerente, "GERENTE").andExpect(status().isCreated());
+        String caminho = ROTA + "/" + id(cadastrar(ADMIN, emailNovo(), "GERENTE"));
+
+        // Conhecer o ID de outra gerente não concede acesso a ela.
+        cadastrar(gerente, emailNovo(), "GERENTE").andExpect(status().isForbidden());
+        enviar(get(caminho), gerente).andExpect(status().isForbidden());
+        enviar(delete(caminho), gerente).andExpect(status().isForbidden());
+        enviar(delete(caminho), ADMIN).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void protegeAdministrador() throws Exception {
+        cadastrar(ADMIN, emailNovo(), "ADMIN").andExpect(status().isForbidden());
+        // Obtém o ID da conta inicial sem pressupor que vale 1.
+        String corpo = enviar(get("/api/me"), ADMIN).andReturn().getResponse().getContentAsString();
+        long codigo = json.readTree(corpo).get("id").asLong();
+        enviar(delete(ROTA + "/" + codigo), ADMIN).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void usuarioComumSoConsultaSeuPerfil() throws Exception {
+        String email = emailNovo();
+        cadastrar(ADMIN, email, "USUARIO").andExpect(status().isCreated());
+        enviar(get("/api/me"), email).andExpect(jsonPath("$.email").value(email));
+        enviar(get(ROTA), email).andExpect(status().isForbidden());
+        cadastrar(email, emailNovo(), "USUARIO").andExpect(status().isForbidden());
+    }
+
+    @Test
+    void rejeitaEmailInvalidoOuRepetido() throws Exception {
+        // A validação e a restrição de unicidade respondem com códigos diferentes.
+        cadastrar(ADMIN, "invalido", "USUARIO").andExpect(status().isBadRequest());
+        String email = emailNovo();
+        cadastrar(ADMIN, email, "USUARIO").andExpect(status().isCreated());
+        cadastrar(ADMIN, email, "USUARIO").andExpect(status().isConflict());
+    }
 }
