@@ -4,6 +4,35 @@ Projeto de cadastro de usuários para instrução dos novos estagiários. Cada c
 
 [Índice das aulas](docs/README.md) · [Plano do curso](docs/plano.md)
 
+## Rodar a Parte 2 com a interface React
+
+Com o repositório clonado, use os pré-requisitos da Parte 1 e Node.js 24 com npm. Abra três terminais na raiz do projeto. Se a API da Parte 1 estiver rodando, encerre-a com Ctrl+C antes de iniciar o modo completo.
+
+**Terminal 1 · PostgreSQL, Redis, Kafka e API**
+
+```bash
+bash iniciar.sh completo
+```
+
+**Terminal 2 · Consumidor de notificações**
+
+```bash
+./mvnw -f notificacoes/pom.xml spring-boot:run
+```
+
+**Terminal 3 · Interface React**
+
+```bash
+grep '^ADMIN_PASSWORD=' .env
+cd frontend
+npm ci
+npm run dev
+```
+
+Abra [a interface local](http://127.0.0.1:5173) e entre com `admin@cadastro.local` e o valor após o sinal de igual. O script preserva o administrador da Parte 1. Mantenha a senha fora da projeção em sala.
+
+Acompanhe o [roteiro da Parte 2](docs/parte-2.md) para observar as chaves do Redis, o evento no Kafka e as boas-vindas no terminal.
+
 ## Quem pode fazer o quê?
 
 | Ação | ADMIN | GERENTE | USUARIO |

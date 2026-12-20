@@ -1,4 +1,6 @@
-# Parte 1 · API de usuários
+# Aulas de cadastro de usuários
+
+## Parte 1 · API de usuários
 
 - [Aula 01 - Definindo as permissões do sistema](aulas/01.md)
 - [Aula 02 - Iniciando o Spring Boot com Java 21](aulas/02.md)
@@ -53,3 +55,4 @@
 - [Aula 49 - Ativando as integrações pelo terminal](aulas/49.md)
 - [Aula 50 - Testando commit e rollback antes do Kafka](aulas/50.md)
 - [Aula 51 - Testando as chaves do cache](aulas/51.md)
+- [Aula 52 - Demonstrando a integração de ponta a ponta](aulas/52.md)

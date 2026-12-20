@@ -8,7 +8,7 @@ O exercício é administrar contas de uma pequena equipe. O instrutor entra como
 | 2 · Interface e integração | React, Redis e um segundo microsserviço que consome eventos de cadastro pelo Kafka | Observar um cadastro na interface, a leitura em cache e a chegada do evento |
 | 3 · Entrega | Imagens Docker, Jenkins e Kubernetes local | Testar, construir e implantar a aplicação |
 
-As partes 2 e 3 são planejadas. Na primeira parte existe só uma aplicação Java e um banco.
+As partes 1 e 2 estão implementadas. A Parte 3 está planejada. Na primeira parte existe só uma aplicação Java e um banco. Na segunda, use o [roteiro de integração](parte-2.md).
 
 ## Como conduzir cada aula
 
