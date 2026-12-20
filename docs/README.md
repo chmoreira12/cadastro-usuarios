@@ -10,3 +10,4 @@
 - [Aula 08 - Autenticando pelo e-mail e pelo hash BCrypt](aulas/08.md)
 - [Aula 09 - Criando o administrador automaticamente](aulas/09.md)
 - [Aula 10 - Protegendo os caminhos da API](aulas/10.md)
+- [Aula 11 - Definindo o JSON de cada operação](aulas/11.md)
