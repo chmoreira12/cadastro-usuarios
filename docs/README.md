@@ -79,3 +79,4 @@
 - [Aula 71 - Disponibilizando a API no Kubernetes](aulas/71.md)
 - [Aula 72 - Implantando o consumidor sem expor portas](aulas/72.md)
 - [Aula 73 - Conectando o frontend ao Service da API](aulas/73.md)
+- [Aula 74 - Executando o sistema com kind](aulas/74.md)
