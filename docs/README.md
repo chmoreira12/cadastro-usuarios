@@ -66,3 +66,4 @@
 - [Aula 58 - Empacotando o frontend React](aulas/58.md)
 - [Aula 59 - Conectando o Kafka por dentro e por fora do Docker](aulas/59.md)
 - [Aula 60 - Conectando os dois processos Java no Compose](aulas/60.md)
+- [Aula 61 - Servindo o React na rede Docker](aulas/61.md)
