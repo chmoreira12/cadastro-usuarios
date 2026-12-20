@@ -46,4 +46,11 @@ public class UsuarioController {
     public UsuarioResposta consultar(Principal login, @PathVariable Long id) {
         return servico.consultar(perfil(login), id);
     }
+
+    // PUT substitui os dois campos editáveis da conta indicada.
+    @PutMapping("/usuarios/{id}")
+    public UsuarioResposta editar(Principal login, @PathVariable Long id,
+                                  @Valid @RequestBody EdicaoUsuario dados) {
+        return servico.editar(perfil(login), id, dados);
+    }
 }
