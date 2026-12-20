@@ -29,3 +29,6 @@
 - [Aula 27 - Testando acessos negados e e-mails repetidos](aulas/27.md)
 - [Aula 28 - Conferindo a proteção na edição](aulas/28.md)
 - [Aula 29 - Demonstrando o cadastro no Swagger](aulas/29.md)
+
+## Parte 2 · React, Redis e Kafka
+- [Aula 30 - Iniciando o React com Vite](aulas/30.md)

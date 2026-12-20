@@ -6,3 +6,7 @@ target/
 *.iml
 .vscode/
 *.log
+
+# Dependências e resultado da compilação do React
+node_modules/
+dist/
