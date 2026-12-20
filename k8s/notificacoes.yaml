@@ -1,0 +1,25 @@
+# O consumidor se conecta ao broker e dispensa um Service de entrada.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notificacoes
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notificacoes
+  template:
+    metadata:
+      labels:
+        app: notificacoes
+    spec:
+      # Os serviços são encontrados por DNS.
+      enableServiceLinks: false
+      containers:
+        - name: notificacoes
+          image: cadastro-notificacoes:local
+          imagePullPolicy: Never
+          envFrom:
+            # O processo de notificação não tem acesso ao Secret da API.
+            - configMapRef:
+                name: mensageria
