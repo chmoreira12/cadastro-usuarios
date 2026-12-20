@@ -18,3 +18,4 @@
 - [Aula 16 - Excluindo uma conta autorizada](aulas/16.md)
 - [Aula 17 - Consultando a conta autenticada](aulas/17.md)
 - [Aula 18 - Recebendo um cadastro por POST](aulas/18.md)
+- [Aula 19 - Expondo a listagem e a consulta individual](aulas/19.md)

@@ -34,4 +34,16 @@ public class UsuarioController {
     public UsuarioResposta criar(Principal login, @Valid @RequestBody NovoUsuario dados) {
         return servico.criar(perfil(login), dados);
     }
+
+    // GET sem ID retorna a lista permitida, inclusive uma lista vazia.
+    @GetMapping("/usuarios")
+    public List<UsuarioResposta> listar(Principal login) {
+        return servico.listar(perfil(login));
+    }
+
+    // @PathVariable converte o trecho da URL em Long.
+    @GetMapping("/usuarios/{id}")
+    public UsuarioResposta consultar(Principal login, @PathVariable Long id) {
+        return servico.consultar(perfil(login), id);
+    }
 }
