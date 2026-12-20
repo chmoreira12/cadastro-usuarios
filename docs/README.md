@@ -64,3 +64,4 @@
 - [Aula 56 - Construindo o consumidor de forma independente](aulas/56.md)
 - [Aula 57 - Encaminhando as chamadas pelo Nginx](aulas/57.md)
 - [Aula 58 - Empacotando o frontend React](aulas/58.md)
+- [Aula 59 - Conectando o Kafka por dentro e por fora do Docker](aulas/59.md)
