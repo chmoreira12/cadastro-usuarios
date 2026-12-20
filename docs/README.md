@@ -51,3 +51,4 @@
 - [Aula 47 - Criando o microsserviço de notificações](aulas/47.md)
 - [Aula 48 - Consumindo os eventos de cadastro](aulas/48.md)
 - [Aula 49 - Ativando as integrações pelo terminal](aulas/49.md)
+- [Aula 50 - Testando commit e rollback antes do Kafka](aulas/50.md)
