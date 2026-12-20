@@ -10,6 +10,12 @@ if [[ ! -f .env ]]; then
 fi
 
 # O Compose e o Spring leem o mesmo .env.
-docker compose up -d --wait banco
+# O argumento completo ativa as integrações sem mudar a aula original.
+if [[ "${1:-}" == "completo" ]]; then
+  docker compose up -d --wait banco redis kafka
+  export SPRING_PROFILES_ACTIVE=integracoes
+else
+  docker compose up -d --wait banco
+fi
 echo "Login inicial: admin@cadastro.local. Consulte ADMIN_PASSWORD no arquivo .env."
 ./mvnw spring-boot:run
