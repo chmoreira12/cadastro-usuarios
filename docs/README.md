@@ -49,3 +49,4 @@
 - [Aula 45 - Registrando o evento ContaCriada](aulas/45.md)
 - [Aula 46 - Publicando no Kafka após o commit](aulas/46.md)
 - [Aula 47 - Criando o microsserviço de notificações](aulas/47.md)
+- [Aula 48 - Consumindo os eventos de cadastro](aulas/48.md)
