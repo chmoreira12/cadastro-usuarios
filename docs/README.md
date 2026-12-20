@@ -40,3 +40,4 @@
 - [Aula 36 - Cadastrando uma conta](aulas/36.md)
 - [Aula 37 - Editando nome e e-mail](aulas/37.md)
 - [Aula 38 - Confirmando a exclusão](aulas/38.md)
+- [Aula 39 - Organizando o painel com CSS](aulas/39.md)

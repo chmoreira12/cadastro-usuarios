@@ -1,0 +1,31 @@
+/* Base comum ao login e ao painel. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #eff4f6; color: #132e42; font: 1rem/1.5 system-ui, sans-serif; }
+main { width: min(92%, 900px); margin: 4rem auto; }
+.login { max-width: 440px; margin-top: 12vh; }
+section { background: white; border: 1px solid #d6e1e6; border-radius: 18px; padding: clamp(16px,4vw,36px); }
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+h1 { font-size: 1.8rem; margin: 6px 0; }
+small { font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #056858; }
+p, span { display: block; color: #506578; }
+div { overflow-wrap: anywhere; }
+
+/* Os controles quebram para a linha seguinte em telas menores. */
+header, article, .linha, .acoes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+header, .linha { justify-content: space-between; margin-bottom: 24px; }
+article { margin-top: 16px; padding-top: 16px; border-top: 1px solid #d6e1e6; }
+article > div:first-child { flex: 1 1 240px; }
+article small { background: #e2f6ef; padding: 4px 10px; border-radius: 20px; }
+
+/* Ações principais, secundárias e destrutivas recebem cores distintas. */
+form, label { display: grid; gap: 6px; }
+form { gap: 16px; }
+label { font-size: .9rem; font-weight: 600; }
+input, select, button { font: inherit; border-radius: 9px; padding: 10px 14px; }
+input, select { width: 100%; min-width: 0; border: 1px solid #afbfcb; background: white; }
+button { border: 0; color: white; background: #07695d; cursor: pointer; font-weight: 600; }
+button:hover { filter: brightness(.92); }
+button:disabled { opacity: .55; cursor: default; }
+.secundario { color: #173950; background: #e0eaf1; }
+.perigo, [role="alert"] { background: #fff0ee; color: #a22425; }
+[role="alert"] { padding: 10px; border-radius: 8px; }
