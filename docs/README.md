@@ -16,3 +16,4 @@
 - [Aula 14 - Listando e consultando por ID](aulas/14.md)
 - [Aula 15 - Editando com dirty checking](aulas/15.md)
 - [Aula 16 - Excluindo uma conta autorizada](aulas/16.md)
+- [Aula 17 - Consultando a conta autenticada](aulas/17.md)
