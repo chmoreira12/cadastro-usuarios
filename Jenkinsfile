@@ -20,5 +20,15 @@ pipeline {
                 }
             }
         }
+        stage('Interface React') {
+            steps {
+                // O diretório do frontend contém o lockfile e os scripts npm.
+                dir('frontend') {
+                    sh 'npm ci'
+                    sh 'npm test'
+                    sh 'npm run build'
+                }
+            }
+        }
     }
 }

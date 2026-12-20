@@ -69,3 +69,4 @@
 - [Aula 61 - Servindo o React na rede Docker](aulas/61.md)
 - [Aula 62 - Iniciando o laboratório com um comando](aulas/62.md)
 - [Aula 63 - Executando os testes Java no Jenkins](aulas/63.md)
+- [Aula 64 - Verificando a interface no pipeline](aulas/64.md)
