@@ -46,4 +46,24 @@ public class UsuarioService {
         Usuario novo = new Usuario(dados.nome(), dados.email(), hash, dados.perfil());
         return UsuarioResposta.de(usuarios.save(novo));
     }
+
+    // A consulta já restringe as linhas aos perfis permitidos.
+    @Transactional(readOnly = true)
+    public List<UsuarioResposta> listar(Perfil solicitante) {
+        return usuarios.findByPerfilInOrderById(solicitante.gerenciaveis())
+                .stream().map(UsuarioResposta::de).toList();
+    }
+
+    // Consultar, editar e excluir precisam conferir a conta real carregada pelo ID.
+    private Usuario buscarPermitido(Perfil solicitante, Long id) {
+        Usuario alvo = usuarios.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        autorizar(solicitante, alvo.getPerfil());
+        return alvo;
+    }
+
+    @Transactional(readOnly = true)
+    public UsuarioResposta consultar(Perfil solicitante, Long id) {
+        return UsuarioResposta.de(buscarPermitido(solicitante, id));
+    }
 }
