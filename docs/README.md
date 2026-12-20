@@ -42,3 +42,4 @@
 - [Aula 38 - Confirmando a exclusão](aulas/38.md)
 - [Aula 39 - Organizando o painel com CSS](aulas/39.md)
 - [Aula 40 - Testando permissões e autenticação no JavaScript](aulas/40.md)
+- [Aula 41 - Subindo o Redis no Compose](aulas/41.md)
