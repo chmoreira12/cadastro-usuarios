@@ -67,3 +67,4 @@
 - [Aula 59 - Conectando o Kafka por dentro e por fora do Docker](aulas/59.md)
 - [Aula 60 - Conectando os dois processos Java no Compose](aulas/60.md)
 - [Aula 61 - Servindo o React na rede Docker](aulas/61.md)
+- [Aula 62 - Iniciando o laboratório com um comando](aulas/62.md)

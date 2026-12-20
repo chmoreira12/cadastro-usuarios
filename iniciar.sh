@@ -3,10 +3,14 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# Cada aluno tem suas próprias senhas. Preserve o arquivo nos próximos usos.
-if [[ ! -f .env ]]; then
-  umask 077
-  printf 'DB_PASSWORD=%s\nADMIN_PASSWORD=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 10)" > .env
+# Os modos de execução reutilizam o arquivo privado do aluno.
+bash credenciais.sh
+
+# No modo Docker, as ferramentas de compilação já estão nas imagens.
+if [[ "${1:-}" == "docker" ]]; then
+  docker compose up -d --build --wait
+  echo "Abra http://127.0.0.1:5173 e use admin@cadastro.local com ADMIN_PASSWORD do .env."
+  exit 0
 fi
 
 # O Compose e o Spring leem o mesmo .env.
