@@ -20,6 +20,7 @@ Abra [o painel](http://127.0.0.1:5173) ou [o Swagger](http://127.0.0.1:8080/swag
 
 - **Porta ocupada**. Pare os processos do modo anterior. O Vite e o Nginx usam 5173 na máquina.
 - **Falha ao baixar dependências**. Confira a rede e repita `bash iniciar.sh docker`. O BuildKit mantém um cache local das dependências Maven. Use `docker compose build api` para isolar a compilação.
+- **Kafka encerra com `UnknownHostException` em `ListenerInfo.withWildcardHostnamesResolved`**. No broker KRaft de nó único, o controlador usa `127.0.0.1:9093` para evitar depender da resolução do hostname local. Atualize o repositório e rode `bash iniciar.sh docker` novamente. Confira `docker compose logs --tail=100 kafka`. O volume do PostgreSQL pode ser preservado.
 - **API indisponível**. Consulte `docker compose logs --tail=80 api banco redis kafka`. A sonda readiness inclui PostgreSQL e Redis. Acompanhe os logs de notificacoes para verificar o Kafka.
 - **Senha recusada**. Verifique se preservou o .env da primeira inicialização do banco e se está usando o ambiente esperado. A senha inicial só é aplicada quando o administrador ainda não existe.
 

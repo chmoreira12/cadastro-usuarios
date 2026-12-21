@@ -12,7 +12,7 @@ O exercício é administrar contas de uma pequena equipe. O instrutor entra como
 
 - **01 a 29** · Explore a API no Swagger. [Versão da Parte 1](https://github.com/chmoreira12/cadastro-usuarios/tree/b0f695ee4b56e5e86a8917fab1c2e417120c1e49).
 - **30 a 52** · Siga o [roteiro de integração](parte-2.md). [Versão da Parte 2](https://github.com/chmoreira12/cadastro-usuarios/tree/e35caaf9750f140cfb6f614a539c908b73a681d7).
-- **53 a 76** · Estude [Docker e Kubernetes](parte-3.md) e configure o [Jenkins](jenkins.md).
+- **53 a 77** · Estude [Docker e Kubernetes](parte-3.md) e configure o [Jenkins](jenkins.md).
 
 Os exemplos escritos para as aulas têm comentários em português. Arquivos gerados, como o Maven Wrapper e o lockfile do npm, preservam o formato das ferramentas.
 
